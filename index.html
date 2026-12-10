@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sudoswipe: your terminal is single</title>
+<meta name="description" content="A dating app for your terminal. Swipe through 96 loved CLI tools, keep the ones you like, leave with an install command for brew, pacman, apt and nix.">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="sudoswipe: your terminal is single">
+<meta property="og:description" content="A dating app for your terminal. Keep ripgrep, nope your 2009 .bashrc, leave with a ready-to-paste install list.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aduneer.github.io/sudoswipe/og.png">
+<meta name="twitter:image" content="https://aduneer.github.io/sudoswipe/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/JetBrainsMonoNerd-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/JetBrainsMonoNerd-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas class="bg-lattice" id="bg" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="topbar">
+    <button class="brand" id="home" aria-label="sudoswipe, back to start"><span id="brandName">sudoswipe</span></button>
+    <nav class="wins" aria-label="views">
+      <button class="win" data-win="landing">0:heart</button>
+      <button class="win" data-win="swipe">1:swipe</button>
+      <button class="win" data-win="results">2:matches</button>
+    </nav>
+    <div class="meta"><span id="topMeta"></span><button class="music" id="musicBtn" type="button" aria-label="music" aria-pressed="false" title="music on or off (m)"><i aria-hidden="true">♪</i> <span class="eq" aria-hidden="true">off</span></button><span class="hearts" id="hearts" title="matches so far"><i aria-hidden="true">♥</i> <b>0</b></span></div>
+  </header>
+
+  <main id="view-landing" class="landing">
+    <div class="hero">
+    <div class="hero-copy">
+      <div id="sharedBanner" class="shared-banner" hidden></div>
+      <p class="prompt" aria-hidden="true"><span class="ps">❯</span> sudoswipe<span class="block"></span></p>
+      <h1 id="headline">your terminal is <span class="p">single.</span></h1>
+      <p class="sub"><b>a dating app for your terminal.</b> swipe through <b id="toolCount">96</b> cli tools people genuinely love, keep the ones you like, nope the rest, and leave with an install command for <b>brew</b>, <b>pacman</b>/<b>yay</b>, <b>apt</b> and <b>nix</b>.</p>
+      <div class="cta">
+        <button class="btn primary big" data-deck="quick"><span class="lbl">quick date</span><small>25 essentials · ~2 min</small></button>
+        <button class="btn big" data-deck="full"><span class="lbl">speed dating</span><small>all <span class="n-all">96</span> · ~8 min</small></button>
+      </div>
+      <p class="howto"><span class="kb"><kbd>←</kbd> nope <kbd>→</kbd> keep <kbd>↑</kbd> would alias</span><span class="sep"></span><span class="drag"><span class="or">or just </span>drag the card<span class="touch"> left, right or up</span></span></p>
+      <p class="trust"><span>no account</span><span>no cookies</span><span>no tracking</span><span>nothing leaves your browser</span></p>
+    </div>
+    <div class="hero-heart" aria-hidden="true"><canvas id="heartCanvas"></canvas></div>
+    </div>
+  </main>
+
+  <main id="view-swipe" class="swipe" hidden>
+    <div class="progress">
+      <span id="progText">1/25</span>
+      <span class="pbar" id="progBar" role="progressbar" aria-label="progress" aria-valuemin="0"></span>
+      <button class="linkish" id="doneEarly">i'm done → matches</button>
+    </div>
+    <div class="stack" id="stack" aria-live="polite"></div>
+    <p class="reaction" id="reaction" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button class="act undo" id="btnUndo" aria-label="Undo last decision" title="undo (z)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></svg></button>
+      <button class="act nope" id="btnNope" aria-label="Nope (left arrow)" title="nope (←)"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      <button class="act super" id="btnSuper" aria-label="Would alias (up arrow)" title="would alias (↑)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 17l-5.5 2.9 1.2-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+      <button class="act keep" id="btnKeep" aria-label="Keep (right arrow)" title="keep (→)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M12 20c-5.9-3.9-8.8-7.2-8.8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 2.4c0 3.4-2.9 6.7-8.8 10.6z"/></svg></button>
+    </div>
+    <p class="keys"><kbd>←</kbd> nope <kbd>→</kbd> keep <kbd>↑</kbd> would alias <kbd>z</kbd> undo <kbd>m</kbd> music</p>
+  </main>
+
+  <main id="view-results" hidden></main>
+
+  <footer class="foot">
+    <div>made with love and too many aliases · package names checked against repology and nixpkgs · <a href="https://github.com/" id="srcLink">source (MIT) ↗ github</a></div>
+    <div>tool names belong to their projects. demos are drawn by hand, not screenshots.</div>
+    <div class="xpromo">also from me: <a href="https://meatbench.github.io" target="_blank" rel="noopener"><b>meatbench</b>, when did AI pass you? ↗</a><span>·</span><a href="https://github.com/Aduneer/Mullion" target="_blank" rel="noopener"><b>mullion</b>, small apps for windows ↗</a><small>both open in a new tab</small></div>
+  </footer>
+</div>
+<script src="js/app.js" type="module"></script>
+</body>
+</html>
